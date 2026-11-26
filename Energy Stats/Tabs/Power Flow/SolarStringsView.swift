@@ -76,9 +76,9 @@ struct LabelWidthBackgroundSizeReader: View {
 }
 
 #Preview {
-    let appSettings = AppSettings.mock().copy(powerFlowStrings: PowerFlowStringsSettings.none.copy(enabled: true, pv1Name: "Front", pv2Name: "To"))
+    let appSettings = AppSettings.mock().copy(powerFlowStrings: PowerFlowStringsSettings.none.copy(enabled: true, pv1Name: "Front", pv2Name: "Rear"))
     SolarStringsView(
-        displayStrings: LoadedPowerFlowViewModel.any(appSettings: appSettings).displayStrings,
+        displayStrings: [StringPower(name: "PV1", amount: 1.234), StringPower(name: "PV2", amount: 1.234)],
         todaysGeneration: LoadedPowerFlowViewModel.any(appSettings: appSettings).todaysGeneration,
         appSettings: appSettings
     )

@@ -273,7 +273,7 @@ struct LoadedPowerFlowView: View {
 
     private var topColumnWidth: CGFloat {
         let spacerCount: CGFloat = 4
-        return (availableWidth - (horizontalPadding * spacerCount)) / (showingCT2Column ? 2.8 : 2)
+        return (availableWidth - (horizontalPadding * spacerCount)) / (showingCT2Column ? 2.8 : 1)
     }
 
     private var columnCount: CGFloat {
