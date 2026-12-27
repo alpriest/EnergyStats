@@ -492,8 +492,9 @@ public class MockConfig: StoredConfig {
     public var useRollingSolarForecastTotalForToday: Bool = true
     public var feedInPriceRates: [EnergyPriceRate] = []
     public var gridImportPriceRates: [EnergyPriceRate] = []
-    public var showListPowerTabView: Bool = false
-    public var powerTabTabularItems: [PowerTabTabularItem] = PowerTabTabularItem.allCases
+    public var powerTabStyle: PowerTabStyle = .flow
+    public var powerTabTabularItems: [SelectablePowerTabTabularItem] = SelectablePowerTabTabularItem.defaults
+    public var powerTabTabularFontSize: Double = 28.0
 }
 
 public extension SolcastSite {

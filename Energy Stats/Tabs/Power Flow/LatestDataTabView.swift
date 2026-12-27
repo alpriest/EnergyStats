@@ -36,7 +36,7 @@ struct LatestDataTabView: View {
             VStack {
                 switch viewModel.state {
                 case let .loaded(summary):
-                    if appSettings.showListPowerTabView {
+                    if appSettings.powerTabStyle == .tabular {
                         LoadedLatestDataAsListView(
                             configManager: viewModel.configManager,
                             viewModel: summary,
@@ -85,7 +85,7 @@ struct LatestDataTabView: View {
     @ViewBuilder
     func background() -> some View {
         switch appSettings.showSunnyBackground {
-        case true where appSettings.showListPowerTabView == false:
+        case true where appSettings.powerTabStyle == .flow:
             backgroundGradient
         default:
             Color.background

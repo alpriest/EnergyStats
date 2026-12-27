@@ -795,22 +795,32 @@ public class ConfigManager: ConfigManaging {
         set { config.useRollingSolarForecastTotalForToday = newValue }
     }
 
-    public var showListPowerTabView: Bool {
-        get { config.showListPowerTabView }
+    public var powerTabStyle: PowerTabStyle {
+        get { config.powerTabStyle }
         set {
-            config.showListPowerTabView = newValue
+            config.powerTabStyle = newValue
             appSettingsStore.update(appSettingsStore.currentValue.copy(
-                showListPowerTabView: config.showListPowerTabView,
+                powerTabStyle: config.powerTabStyle
             ))
         }
     }
 
-    public var powerTabTabularItems: [PowerTabTabularItem] {
+    public var powerTabTabularItems: [SelectablePowerTabTabularItem] {
         get { config.powerTabTabularItems }
         set {
             config.powerTabTabularItems = newValue
             appSettingsStore.update(appSettingsStore.currentValue.copy(
                 powerTabTabularItems: config.powerTabTabularItems,
+            ))
+        }
+    }
+
+    public var powerTabTabularFontSize: Double {
+        get { config.powerTabTabularFontSize }
+        set {
+            config.powerTabTabularFontSize = newValue
+            appSettingsStore.update(appSettingsStore.currentValue.copy(
+                powerTabTabularFontSize: config.powerTabTabularFontSize,
             ))
         }
     }

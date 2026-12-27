@@ -31,53 +31,51 @@ struct LoadedLatestDataAsListView: View {
 
     var body: some View {
         List {
-            Section {
-                AdaptiveLabeledContent(content: { Text(viewModel.solar.kW(2)) }, label: { Text("Solar") })
-
-                AdaptiveLabeledContent(content: { Text(viewModel.home.kW(2)) }, label: { Text("Home") })
-
-                AdaptiveLabeledContent(content: { Text(viewModel.grid.kW(2)) }, label: { Text("Grid") })
-
-                VStack(spacing: 12) {
+            ForEach(appSettings.powerTabTabularItems.filter(\.isSelected)) { selectableItem in
+                switch selectableItem.item {
+                case .currentSolar:
+                    AdaptiveLabeledContent(content: { Text(viewModel.solar.kW(2)) }, label: { Text("Solar") })
+                case .currentHome:
+                    AdaptiveLabeledContent(content: { Text(viewModel.home.kW(2)) }, label: { Text("Home") })
+                case .currentGrid:
+                    AdaptiveLabeledContent(content: { Text(viewModel.grid.kW(2)) }, label: { Text("Grid") })
+                case .currentBatterySoC:
                     AdaptiveLabeledContent(content: { Text(viewModel.batteryStateOfCharge.percent()) }, label: {
                         Text("Battery SOC")
                     })
-
+                case .currentBattery:
                     if let batteryPowerViewModel {
-                        AdaptiveLabeledContent {
-                            Text(batteryPowerViewModel.batteryChargekW.kW(2))
-                        } label: {
-                            Text(
-                                batteryPowerViewModel.batteryChargekW > 0 ? "Charge" : "Discharge"
-                            )
-                        }
-
-                        if let batteryExtra = batteryPowerViewModel.batteryExtra {
-                            Text(batteryExtra)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
+                        AdaptiveLabeledContent(content: { Text(batteryPowerViewModel.batteryChargekW.kW(2))}, label: {
+                            Text(batteryPowerViewModel.batteryChargekW > 0 ? "Charge" : "Discharge")
+                        })
+                    }
+                case .currentBatteryExtra:
+                    if let batteryPowerViewModel, let batteryExtra = batteryPowerViewModel.batteryExtra {
+                        Text(batteryExtra)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                case .currentCT2:
+                    AdaptiveLabeledContent(content: { Text(viewModel.ct2.kW(2)) }, label: { Text("CT2") })
+                case .totalSolar:
+                    if let value = viewModel.todaysGeneration {
+                        AdaptiveLabeledContent(content: { Text(value.todayGeneration.kWh(2)) }, label: { Text("Total Solar") })
+                    }
+                case .totalHome:
+                    if let value = viewModel.homeTotal {
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Home") })
+                    }
+                case .totalGridIn:
+                    if let value = viewModel.gridImportTotal {
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Grid Import") })
+                    }
+                case .totalGridOut:
+                    if let value = viewModel.gridExportTotal {
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Grid Export") })
                     }
                 }
-            } header: {
-                Text("Latest")
             }
-
-            Section {
-                if let value = viewModel.todaysGeneration {
-                    AdaptiveLabeledContent(content: { Text(value.todayGeneration.kWh(2)) }, label: { Text("Solar") })
-                }
-                if let value = viewModel.homeTotal {
-                    AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Home") })
-                }
-                if let value = viewModel.gridImportTotal {
-                    AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Grid Import") })
-                }
-                if let value = viewModel.gridExportTotal {
-                    AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Grid Export") })
-                }
-            } header: {
-                Text("Totals Today")
-            }
+            .font(.system(size: appSettings.powerTabTabularFontSize))
+            .monospacedDigit()
         }
         .listStyle(.plain)
         .onReceive(appSettingsPublisher) {

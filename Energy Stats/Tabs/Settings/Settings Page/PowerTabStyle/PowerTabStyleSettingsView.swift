@@ -8,26 +8,23 @@
 import Energy_Stats_Core
 import SwiftUI
 
-enum PowerTabStyle: Int, RawRepresentable {
-    case flow = 0
-    case tabular = 1
-}
-
 extension PowerTabTabularItem {
     var title: LocalizedStringResource {
         switch self {
         case .currentSolar:
             "Current solar"
-        case .currentGridIn:
-            "Current grid in"
-        case .currentGridOut:
-            "Current grid out"
+        case .currentGrid:
+            "Current grid"
         case .currentCT2:
             "Current CT2"
         case .currentHome:
             "Current home"
         case .currentBattery:
             "Current battery"
+        case .currentBatteryExtra:
+            "Current battery time estimate"
+        case .currentBatterySoC:
+            "Current battery SoC"
         case .totalSolar:
             "Total solar"
         case .totalGridIn:
@@ -36,17 +33,18 @@ extension PowerTabTabularItem {
             "Total grid out"
         case .totalHome:
             "Total home"
-        case .totalBatteryIn:
-            "Total battery in"
-        case .totalBatteryOut:
-            "Total battery out"
         }
     }
 }
 
 struct PowerTabStyleSettingsView: View {
     let config: ConfigManaging
-    @State private var powerTabStyle = PowerTabStyle.tabular
+    @State private var powerTabStyle: PowerTabStyle
+
+    init(config: ConfigManaging) {
+        self.config = config
+        _powerTabStyle = State(initialValue: config.powerTabStyle)
+    }
 
     var body: some View {
         VStack {
@@ -58,6 +56,9 @@ struct PowerTabStyleSettingsView: View {
             }
             .pickerStyle(.segmented)
             .padding(.bottom)
+            .onChange(of: powerTabStyle) { _, newValue in
+                config.powerTabStyle = newValue
+            }
 
             VStack {
                 let title = switch powerTabStyle {
@@ -69,17 +70,22 @@ struct PowerTabStyleSettingsView: View {
 
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                TabularItemSelectionView(config: config)
-                TabularItemFontSizeView()
+
+                if powerTabStyle == .tabular {
+                    TabularItemSelectionView(config: config)
+                    TabularItemFontSizeView(config: config)
+                } else {
+                    Spacer()
+                }
             }
         }
+        .padding(.horizontal)
     }
 }
 
 struct TabularItemSelectionView: View {
     let config: ConfigManaging
-    @State private var orderedItems: [PowerTabTabularItem]
-    @State private var selectedItems = Set(PowerTabTabularItem.allCases)
+    @State private var orderedItems: [SelectablePowerTabTabularItem]
 
     init(config: ConfigManaging) {
         self.config = config
@@ -88,16 +94,16 @@ struct TabularItemSelectionView: View {
 
     var body: some View {
         List {
-            ForEach(orderedItems) { item in
+            ForEach(orderedItems) { selectableItem in
                 Button {
-                    toggleSelection(of: item)
+                    toggleSelection(of: selectableItem)
                 } label: {
                     HStack {
-                        Text(item.title)
+                        Text(selectableItem.item.title)
 
                         Spacer()
 
-                        if selectedItems.contains(item) {
+                        if selectableItem.isSelected {
                             Image(systemName: "checkmark")
                                 .foregroundStyle(.tint)
                         }
@@ -115,36 +121,56 @@ struct TabularItemSelectionView: View {
         .environment(\.editMode, .constant(.active))
     }
 
-    private func toggleSelection(of item: PowerTabTabularItem) {
-        if selectedItems.contains(item) {
-            selectedItems.remove(item)
-        } else {
-            selectedItems.insert(item)
-        }
+    private func toggleSelection(of item: SelectablePowerTabTabularItem) {
+        guard let index = orderedItems.firstIndex(where: { $0.id == item.id }) else { return }
+        orderedItems[index].isSelected.toggle()
+        config.powerTabTabularItems = orderedItems
     }
 }
 
 struct TabularItemFontSizeView: View {
+    let config: ConfigManaging
+    @State private var fontSize: Double
+
+    init(config: ConfigManaging) {
+        self.config = config
+        _fontSize = State(initialValue: config.powerTabTabularFontSize)
+    }
+
     var body: some View {
         HStack {
-            Button(action: {}) {
+            Button {
+                setFontSize(18.0)
+            } label: {
                 Text("abc")
                     .font(.system(size: 18))
             }
             .buttonStyle(.bordered)
-            
-            Button(action: {}) {
+            .tint(fontSize == 18.0 ? .accentColor : .secondary)
+
+            Button {
+                setFontSize(28.0)
+            } label: {
                 Text("abc")
                     .font(.system(size: 28))
             }
             .buttonStyle(.bordered)
+            .tint(fontSize == 28.0 ? .accentColor : .secondary)
 
-            Button(action: {}) {
+            Button {
+                setFontSize(38.0)
+            } label: {
                 Text("abc")
                     .font(.system(size: 38))
             }
             .buttonStyle(.bordered)
+            .tint(fontSize == 38.0 ? .accentColor : .secondary)
         }
+    }
+
+    private func setFontSize(_ value: Double) {
+        fontSize = value
+        config.powerTabTabularFontSize = value
     }
 }
 

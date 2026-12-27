@@ -77,8 +77,9 @@ public class UserDefaultsConfig: StoredConfig {
         UserDefaults.shared.removeObject(forKey: "showTodayPercentageSolarForecastAchieved")
         UserDefaults.shared.removeObject(forKey: "installationPurchasePrice")
         UserDefaults.shared.removeObject(forKey: "deductInverterConsumptionFromGridAvoided")
-        UserDefaults.shared.removeObject(forKey: "showListPowerTabView")
+        UserDefaults.shared.removeObject(forKey: "powerTabStyle")
         UserDefaults.shared.removeObject(forKey: "powerTabTabularItems")
+        UserDefaults.shared.removeObject(forKey: "powerTabTabularFontSize")
         UserDefaults.shared.synchronize()
     }
     
@@ -446,9 +447,12 @@ public class UserDefaultsConfig: StoredConfig {
         UserDefaults.shared.set(data, forKey: key)
     }
     
-    @UserDefaultsStoredBool(key: "showListPowerTabView", defaultValue: false)
-    public var showListPowerTabView: Bool
+    @UserDefaultsStoredCodable(key: "powerTabStyle", defaultValue: PowerTabStyle.flow)
+    public var powerTabStyle: PowerTabStyle
 
-    @UserDefaultsStoredCodable(key: "powerTabTabularItems", defaultValue: PowerTabTabularItem.allCases)
-    public var powerTabTabularItems: [PowerTabTabularItem]
+    @UserDefaultsStoredCodable(key: "powerTabTabularItems", defaultValue: SelectablePowerTabTabularItem.defaults)
+    public var powerTabTabularItems: [SelectablePowerTabTabularItem]
+
+    @UserDefaultsStoredDouble(key: "powerTabTabularFontSize", defaultValue: 28.0)
+    public var powerTabTabularFontSize: Double
 }
