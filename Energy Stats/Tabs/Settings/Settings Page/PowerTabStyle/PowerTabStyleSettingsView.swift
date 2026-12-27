@@ -117,6 +117,7 @@ struct TabularItemSelectionView: View {
                 config.powerTabTabularItems = orderedItems
             }
         }
+        .scrollIndicators(.visible)
         .listStyle(.plain)
         .environment(\.editMode, .constant(.active))
     }

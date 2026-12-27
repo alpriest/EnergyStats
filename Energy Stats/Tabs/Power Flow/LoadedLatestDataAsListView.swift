@@ -45,37 +45,41 @@ struct LoadedLatestDataAsListView: View {
                     })
                 case .currentBattery:
                     if let batteryPowerViewModel {
-                        AdaptiveLabeledContent(content: { Text(batteryPowerViewModel.batteryChargekW.kW(2))}, label: {
-                            Text(batteryPowerViewModel.batteryChargekW > 0 ? "Charge" : "Discharge")
-                        })
+                        AdaptiveLabeledContent {
+                            Text(batteryPowerViewModel.batteryChargekW.kW(2) + " (\(batteryPowerViewModel.batteryChargekW > 0 ? "Charging" : "Discharging"))")
+                        } label: {
+                            Text("Battery")
+                        }
                     }
                 case .currentBatteryExtra:
                     if let batteryPowerViewModel, let batteryExtra = batteryPowerViewModel.batteryExtra {
-                        Text(batteryExtra)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        AdaptiveLabeledContent(content: { Text(batteryExtra) }, label: {
+                            Text("Battery")
+                        })
                     }
                 case .currentCT2:
                     AdaptiveLabeledContent(content: { Text(viewModel.ct2.kW(2)) }, label: { Text("CT2") })
                 case .totalSolar:
                     if let value = viewModel.todaysGeneration {
-                        AdaptiveLabeledContent(content: { Text(value.todayGeneration.kWh(2)) }, label: { Text("Total Solar") })
+                        AdaptiveLabeledContent(content: { Text(value.todayGeneration.kWh(2)) }, label: { Text("Today Solar") })
                     }
                 case .totalHome:
                     if let value = viewModel.homeTotal {
-                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Home") })
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Today Home") })
                     }
                 case .totalGridIn:
                     if let value = viewModel.gridImportTotal {
-                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Grid Import") })
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Today Grid Import") })
                     }
                 case .totalGridOut:
                     if let value = viewModel.gridExportTotal {
-                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Total Grid Export") })
+                        AdaptiveLabeledContent(content: { Text(value.kWh(2)) }, label: { Text("Today Grid Export") })
                     }
                 }
             }
             .font(.system(size: appSettings.powerTabTabularFontSize))
             .monospacedDigit()
+            .listRowBackground(Color.clear)
         }
         .listStyle(.plain)
         .onReceive(appSettingsPublisher) {
@@ -109,5 +113,6 @@ struct LoadedLatestDataAsListView_Previews: PreviewProvider {
                                    networking: NetworkService.preview())
             .environment(\.locale, .init(identifier: "de"))
             .environment(BannerAlertManager())
+            .background(Color.red)
     }
 }

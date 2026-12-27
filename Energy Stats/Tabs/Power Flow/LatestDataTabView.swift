@@ -85,9 +85,9 @@ struct LatestDataTabView: View {
     @ViewBuilder
     func background() -> some View {
         switch appSettings.showSunnyBackground {
-        case true where appSettings.powerTabStyle == .flow:
+        case true:
             backgroundGradient
-        default:
+        case false:
             Color.background
         }
     }
