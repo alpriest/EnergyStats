@@ -20,7 +20,7 @@ public enum ForcedColorScheme: Int, Codable {
     case dark = 2
 }
 
-public protocol ConfigManaging: FinancialConfigManager, SolcastConfigManager, BatteryConfigManager, CurrentStatusCalculatorConfig, ScheduleTemplateConfigManager {
+public protocol ConfigManaging: AnyObject, FinancialConfigManager, SolcastConfigManager, BatteryConfigManager, CurrentStatusCalculatorConfig, ScheduleTemplateConfigManager {
     func fetchPowerStationDetail() async throws
     func fetchDevices() async throws
     func logout(clearDisplaySettings: Bool, clearDeviceSettings: Bool)
@@ -92,6 +92,7 @@ public protocol ConfigManaging: FinancialConfigManager, SolcastConfigManager, Ba
     var deductInverterConsumptionFromGridAvoided: Bool { get set }
     var useRollingSolarForecastTotalForToday: Bool { get set }
     var showListPowerTabView: Bool { get set }
+    var powerTabTabularItems: [PowerTabTabularItem] { get set }
 }
 
 public enum DeviceCapability {

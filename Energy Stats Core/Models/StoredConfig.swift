@@ -7,6 +7,23 @@
 
 import Foundation
 
+public enum PowerTabTabularItem: String, CaseIterable, Codable, Identifiable {
+    case currentSolar
+    case currentGridIn
+    case currentGridOut
+    case currentCT2
+    case currentHome
+    case currentBattery
+    case totalSolar
+    case totalGridIn
+    case totalGridOut
+    case totalHome
+    case totalBatteryIn
+    case totalBatteryOut
+
+    public var id: String { rawValue }
+}
+
 public protocol StoredConfig {
     func clearDisplaySettings()
     func clearDeviceSettings()
@@ -81,6 +98,7 @@ public protocol StoredConfig {
     var feedInPriceRates: [EnergyPriceRate] { get set }
     var gridImportPriceRates: [EnergyPriceRate] { get set }
     var showListPowerTabView: Bool { get set }
+    var powerTabTabularItems: [PowerTabTabularItem] { get set }
 }
 
 public func DefaultParameterGroups() -> [ParameterGroup] {

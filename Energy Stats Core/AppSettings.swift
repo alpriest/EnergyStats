@@ -65,6 +65,7 @@ public struct AppSettings: Equatable {
     public var isReadOnly: Bool
     public var deductInverterConsumptionFromGridAvoided: Bool
     public var showListPowerTabView: Bool
+    public var powerTabTabularItems: [PowerTabTabularItem]
 
     public init(
         showColouredLines: Bool,
@@ -116,7 +117,8 @@ public struct AppSettings: Equatable {
         showOutputEnergyOnStats: Bool,
         isReadOnly: Bool,
         deductInverterConsumptionFromGridAvoided: Bool,
-        showListPowerTabView: Bool
+        showListPowerTabView: Bool,
+        powerTabTabularItems: [PowerTabTabularItem] = PowerTabTabularItem.allCases
     ) {
         self.showColouredLines = showColouredLines
         self.showBatteryTemperature = showBatteryTemperature
@@ -168,6 +170,7 @@ public struct AppSettings: Equatable {
         self.isReadOnly = isReadOnly
         self.deductInverterConsumptionFromGridAvoided = deductInverterConsumptionFromGridAvoided
         self.showListPowerTabView = showListPowerTabView
+        self.powerTabTabularItems = powerTabTabularItems
     }
 
     public func copy(
@@ -220,7 +223,8 @@ public struct AppSettings: Equatable {
         showOutputEnergyOnStats: Bool? = nil,
         isReadOnly: Bool? = nil,
         deductInverterConsumptionFromGridAvoided: Bool? = nil,
-        showListPowerTabView: Bool? = nil
+        showListPowerTabView: Bool? = nil,
+        powerTabTabularItems: [PowerTabTabularItem]? = nil
     ) -> AppSettings {
         AppSettings(
             showColouredLines: showColouredLines ?? self.showColouredLines,
@@ -272,7 +276,8 @@ public struct AppSettings: Equatable {
             showOutputEnergyOnStats: showOutputEnergyOnStats ?? self.showOutputEnergyOnStats,
             isReadOnly: isReadOnly ?? self.isReadOnly,
             deductInverterConsumptionFromGridAvoided: deductInverterConsumptionFromGridAvoided ?? self.deductInverterConsumptionFromGridAvoided,
-            showListPowerTabView: showListPowerTabView ?? self.showListPowerTabView
+            showListPowerTabView: showListPowerTabView ?? self.showListPowerTabView,
+            powerTabTabularItems: powerTabTabularItems ?? self.powerTabTabularItems
         )
     }
 
@@ -327,7 +332,8 @@ public struct AppSettings: Equatable {
             showOutputEnergyOnStats: config.showOutputEnergyOnStats,
             isReadOnly: config.isReadOnly,
             deductInverterConsumptionFromGridAvoided: config.deductInverterConsumptionFromGridAvoided,
-            showListPowerTabView: config.showListPowerTabView
+            showListPowerTabView: config.showListPowerTabView,
+            powerTabTabularItems: config.powerTabTabularItems
         )
     }
 }

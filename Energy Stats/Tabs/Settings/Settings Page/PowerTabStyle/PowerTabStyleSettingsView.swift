@@ -13,22 +13,7 @@ enum PowerTabStyle: Int, RawRepresentable {
     case tabular = 1
 }
 
-enum PowerTabTabularItem: String, CaseIterable, Codable, Identifiable {
-    case currentSolar
-    case currentGridIn
-    case currentGridOut
-    case currentCT2
-    case currentHome
-    case currentBattery
-    case totalSolar
-    case totalGridIn
-    case totalGridOut
-    case totalHome
-    case totalBatteryIn
-    case totalBatteryOut
-
-    var id: String { rawValue }
-
+extension PowerTabTabularItem {
     var title: LocalizedStringResource {
         switch self {
         case .currentSolar:
@@ -60,6 +45,7 @@ enum PowerTabTabularItem: String, CaseIterable, Codable, Identifiable {
 }
 
 struct PowerTabStyleSettingsView: View {
+    let config: ConfigManaging
     @State private var powerTabStyle = PowerTabStyle.tabular
 
     var body: some View {
@@ -83,7 +69,7 @@ struct PowerTabStyleSettingsView: View {
 
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                TabularItemSelectionView()
+                TabularItemSelectionView(config: config)
                 TabularItemFontSizeView()
             }
         }
@@ -91,8 +77,14 @@ struct PowerTabStyleSettingsView: View {
 }
 
 struct TabularItemSelectionView: View {
-    @State private var orderedItems = PowerTabTabularItem.allCases
+    let config: ConfigManaging
+    @State private var orderedItems: [PowerTabTabularItem]
     @State private var selectedItems = Set(PowerTabTabularItem.allCases)
+
+    init(config: ConfigManaging) {
+        self.config = config
+        _orderedItems = State(initialValue: config.powerTabTabularItems)
+    }
 
     var body: some View {
         List {
@@ -116,6 +108,7 @@ struct TabularItemSelectionView: View {
             }
             .onMove { source, destination in
                 orderedItems.move(fromOffsets: source, toOffset: destination)
+                config.powerTabTabularItems = orderedItems
             }
         }
         .listStyle(.plain)
@@ -156,5 +149,5 @@ struct TabularItemFontSizeView: View {
 }
 
 #Preview {
-    PowerTabStyleSettingsView()
+    PowerTabStyleSettingsView(config: ConfigManager.preview())
 }

@@ -84,4 +84,5 @@ class MockConfig: StoredConfig {
     var installationPurchasePrice: Double = 0.0
     var deductInverterConsumptionFromGridAvoided: Bool = true
     var useRollingSolarForecastTotalForToday: Bool = true
+    var powerTabTabularItems: [PowerTabTabularItem] = PowerTabTabularItem.allCases
 }

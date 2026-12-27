@@ -804,6 +804,16 @@ public class ConfigManager: ConfigManaging {
             ))
         }
     }
+
+    public var powerTabTabularItems: [PowerTabTabularItem] {
+        get { config.powerTabTabularItems }
+        set {
+            config.powerTabTabularItems = newValue
+            appSettingsStore.update(appSettingsStore.currentValue.copy(
+                powerTabTabularItems: config.powerTabTabularItems,
+            ))
+        }
+    }
 }
 
 public extension ConfigManager {

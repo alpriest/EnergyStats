@@ -78,6 +78,7 @@ public class UserDefaultsConfig: StoredConfig {
         UserDefaults.shared.removeObject(forKey: "installationPurchasePrice")
         UserDefaults.shared.removeObject(forKey: "deductInverterConsumptionFromGridAvoided")
         UserDefaults.shared.removeObject(forKey: "showListPowerTabView")
+        UserDefaults.shared.removeObject(forKey: "powerTabTabularItems")
         UserDefaults.shared.synchronize()
     }
     
@@ -447,4 +448,7 @@ public class UserDefaultsConfig: StoredConfig {
     
     @UserDefaultsStoredBool(key: "showListPowerTabView", defaultValue: false)
     public var showListPowerTabView: Bool
+
+    @UserDefaultsStoredCodable(key: "powerTabTabularItems", defaultValue: PowerTabTabularItem.allCases)
+    public var powerTabTabularItems: [PowerTabTabularItem]
 }

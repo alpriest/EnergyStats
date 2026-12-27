@@ -35,7 +35,7 @@ struct DisplaySettingsView: View {
                 }
 
                 NavigationLink {
-                    PowerTabStyleSettingsView()
+                    PowerTabStyleSettingsView(config: configManager)
                 } label: {
                     HStack {
                         Text("Power tab style")
