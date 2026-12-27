@@ -1,5 +1,5 @@
 //
-//  PowerFlowViewModel.swift
+//  LatestDataTabViewModel.swift
 //  Energy Stats
 //
 //  Created by Alistair Priest on 06/09/2022.
@@ -13,7 +13,7 @@ import UIKit
 
 @Observable
 @MainActor
-class PowerFlowTabViewModel: @preconcurrency VisibilityTracking {
+class LatestDataTabViewModel: @preconcurrency VisibilityTracking {
     private let network: Networking
     private(set) var configManager: ConfigManaging
     private let userManager: UserManager

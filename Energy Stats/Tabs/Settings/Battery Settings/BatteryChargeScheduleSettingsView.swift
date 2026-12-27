@@ -6,8 +6,8 @@
 //
 
 import Energy_Stats_Core
-import SwiftUI
 import StoreKit
+import SwiftUI
 
 struct BatteryChargeScheduleSettingsView: View {
     @State private var viewModel: BatteryChargeScheduleSettingsViewModel
@@ -23,18 +23,8 @@ struct BatteryChargeScheduleSettingsView: View {
         VStack(spacing: 0) {
             Form {
                 BatteryChargeTimePeriodView(timePeriod: $viewModel.viewData.timePeriod1, title: "Time period 1")
+                
                 BatteryChargeTimePeriodView(timePeriod: $viewModel.viewData.timePeriod2, title: "Time period 2")
-
-                Section(content: {}, footer: {
-                    VStack(alignment: .leading) {
-                        Text("Schedule summary")
-                            .font(.headline)
-
-                        Text(viewModel.viewData.summary)
-                            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                    }
-                    .frame(minWidth: 0, maxWidth: .infinity)
-                })
             }
 
             BottomButtonsView(dirty: viewModel.isDirty) {

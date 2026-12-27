@@ -1,5 +1,5 @@
 //
-//  PowerFlowView.swift
+//  SinglePowerFlowView.swift
 //  Energy Stats
 //
 //  Created by Alistair Priest on 08/09/2022.
@@ -9,7 +9,7 @@ import Combine
 import Energy_Stats_Core
 import SwiftUI
 
-struct PowerFlowView<S: Shape, A: View>: View {
+struct SinglePowerFlowView<S: Shape, A: View>: View {
     private let amount: Double
     private let animationDuration: Double
     private let appSettings: AppSettings
@@ -105,7 +105,7 @@ private struct AdjustableViewPreview: View {
             Color.clear.overlay(
                 Group {
                     if visible {
-                        PowerFlowView(amount: amount, appSettings: AppSettings.mock(), showColouredLines: true, type: .solarFlow)
+                        SinglePowerFlowView(amount: amount, appSettings: AppSettings.mock(), showColouredLines: true, type: .solarFlow)
                     }
                 }
             ).frame(height: 100)

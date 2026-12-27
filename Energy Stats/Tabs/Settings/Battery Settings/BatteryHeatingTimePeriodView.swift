@@ -42,7 +42,7 @@ struct BatteryHeatingTimePeriodView_Previews: PreviewProvider {
     }
 
     struct Preview: View {
-        @State private var period = ChargeTimePeriod(start: Date(), end: Date(), enabled: true)
+        @State private var period = ChargeTimePeriod(index: 1, start: Date(), end: Date(), enabled: true)
         var body: some View {
             Form {
                 BatteryHeatingTimePeriodView(

@@ -1,5 +1,5 @@
 //
-//  PowerFlowTabView.swift
+//  LatestDataAsFlowTabView.swift
 //  Energy Stats
 //
 //  Created by Alistair Priest on 08/09/2022.
@@ -9,8 +9,8 @@ import Combine
 import Energy_Stats_Core
 import SwiftUI
 
-struct PowerFlowTabView: View {
-    @State private var viewModel: PowerFlowTabViewModel
+struct LatestDataTabView: View {
+    @State private var viewModel: LatestDataTabViewModel
     @State private var appSettings: AppSettings
     private var appSettingsPublisher: LatestAppSettingsPublisher
     @AppStorage("showLastUpdateTimestamp") private var showLastUpdateTimestamp: Bool = false
@@ -24,7 +24,7 @@ struct PowerFlowTabView: View {
         templateStore: TemplateStoring,
         solarForecastProvider: @escaping SolarForecastProviding
     ) {
-        _viewModel = .init(wrappedValue: PowerFlowTabViewModel(networking, configManager: configManager, userManager: userManager, solarForecastProvider: solarForecastProvider))
+        _viewModel = .init(wrappedValue: LatestDataTabViewModel(networking, configManager: configManager, userManager: userManager, solarForecastProvider: solarForecastProvider))
         self.appSettingsPublisher = configManager.appSettingsPublisher
         self.appSettings = configManager.currentAppSettings
         self.templateStore = templateStore
@@ -36,13 +36,21 @@ struct PowerFlowTabView: View {
             VStack {
                 switch viewModel.state {
                 case let .loaded(summary):
-                    LoadedPowerFlowView(
-                        configManager: viewModel.configManager,
-                        viewModel: summary,
-                        networking: networking,
-                        templateStore: templateStore,
-                        availableWidth: geometry.size.width
-                    )
+                    if appSettings.showListPowerTabView {
+                        LoadedLatestDataAsListView(
+                            configManager: viewModel.configManager,
+                            viewModel: summary,
+                            networking: networking
+                        )
+                    } else {
+                        LoadedLatestDataAsFlowView(
+                            configManager: viewModel.configManager,
+                            viewModel: summary,
+                            networking: networking,
+                            templateStore: templateStore,
+                            availableWidth: geometry.size.width
+                        )
+                    }
 
                     Spacer()
 
@@ -77,9 +85,9 @@ struct PowerFlowTabView: View {
     @ViewBuilder
     func background() -> some View {
         switch appSettings.showSunnyBackground {
-        case true:
+        case true where appSettings.showListPowerTabView == false:
             backgroundGradient
-        case false:
+        default:
             Color.background
         }
     }
@@ -139,10 +147,10 @@ struct PowerFlowTabView: View {
 
 #if DEBUG
 #Preview {
-    PowerFlowTabView(configManager: ConfigManager.preview(),
-                     networking: NetworkService.preview(),
-                     userManager: UserManager.preview(),
-                     templateStore: TemplateStore.preview(),
-                     solarForecastProvider: { DemoSolcast() })
+    LatestDataTabView(configManager: ConfigManager.preview(),
+                      networking: NetworkService.preview(),
+                      userManager: UserManager.preview(),
+                      templateStore: TemplateStore.preview(),
+                      solarForecastProvider: { DemoSolcast() })
 }
 #endif

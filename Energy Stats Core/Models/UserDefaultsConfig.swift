@@ -77,6 +77,7 @@ public class UserDefaultsConfig: StoredConfig {
         UserDefaults.shared.removeObject(forKey: "showTodayPercentageSolarForecastAchieved")
         UserDefaults.shared.removeObject(forKey: "installationPurchasePrice")
         UserDefaults.shared.removeObject(forKey: "deductInverterConsumptionFromGridAvoided")
+        UserDefaults.shared.removeObject(forKey: "showListPowerTabView")
         UserDefaults.shared.synchronize()
     }
     
@@ -443,4 +444,7 @@ public class UserDefaultsConfig: StoredConfig {
         guard let data = try? JSONEncoder().encode(rates) else { return }
         UserDefaults.shared.set(data, forKey: key)
     }
+    
+    @UserDefaultsStoredBool(key: "showListPowerTabView", defaultValue: false)
+    public var showListPowerTabView: Bool
 }

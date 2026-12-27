@@ -9,11 +9,18 @@ import Combine
 import Energy_Stats_Core
 import SwiftUI
 
+enum BatteryChargeTimePeriodMode: Equatable {
+    case off
+    case chargeFromGrid
+    case hold
+}
+
 struct BatteryChargeTimePeriodView: View {
     @Binding var timePeriod: ChargeTimePeriod
     @State private var errorMessage: String?
 
     private let title: LocalizedStringKey
+    private let disablePeriodURL = URL(string: "energystats://disable-period")!
 
     init(timePeriod: Binding<ChargeTimePeriod>, title: LocalizedStringKey) {
         self._timePeriod = timePeriod
@@ -23,20 +30,25 @@ struct BatteryChargeTimePeriodView: View {
     var body: some View {
         Section(
             content: {
-                Toggle(isOn: $timePeriod.enabled, label: { Text("Enable charge from grid") })
-
-                CustomTimePicker(start: $timePeriod.start, end: $timePeriod.end, includeSeconds: false)
+                Picker(selection: $timePeriod.mode) {
+                    Text("Off").tag(BatteryChargeTimePeriodMode.off)
+                    Text("Charge").tag(BatteryChargeTimePeriodMode.chargeFromGrid)
+                    Text("Hold").tag(BatteryChargeTimePeriodMode.hold)
+                } label: {
+                    Text("Mode")
+                }.pickerStyle(.segmented)
+             
+                if timePeriod.mode != .off {
+                    CustomTimePicker(start: $timePeriod.start, end: $timePeriod.end, includeSeconds: false)
+                }
             },
             header: {
                 Text(title)
             },
             footer: {
-                VStack(alignment: .leading) {
-                    Button("Reset times") {
-                        timePeriod.start = Date.fromTime(Time.zero())
-                        timePeriod.end = Date.fromTime(Time.zero())
-                    }.buttonStyle(.bordered)
-                }
+                Text(timePeriod.summary)
+                    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom)
             }
         )
     }
@@ -48,7 +60,7 @@ struct BatteryChargeTimePeriodView_Previews: PreviewProvider {
     }
 
     struct Preview: View {
-        @State private var period = ChargeTimePeriod(start: Date(), end: Date(), enabled: true)
+        @State private var period = ChargeTimePeriod(index: 1, start: Date(), end: Date(), enabled: true)
         var body: some View {
             Form {
                 BatteryChargeTimePeriodView(

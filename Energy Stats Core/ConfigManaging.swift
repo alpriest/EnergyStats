@@ -91,6 +91,7 @@ public protocol ConfigManaging: FinancialConfigManager, SolcastConfigManager, Ba
     var showTodayPercentageSolarForecastAchieved: Bool { get set }
     var deductInverterConsumptionFromGridAvoided: Bool { get set }
     var useRollingSolarForecastTotalForToday: Bool { get set }
+    var showListPowerTabView: Bool { get set }
 }
 
 public enum DeviceCapability {

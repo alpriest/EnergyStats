@@ -30,7 +30,7 @@ struct SolarPowerView: View {
             SunView(solar: viewModel.solar, solarDefinitions: appSettings.solarDefinitions)
                 .frame(width: 40, height: 40)
 
-            PowerFlowView(
+            SinglePowerFlowView(
                 amount: viewModel.solar,
                 appSettings: appSettings,
                 showColouredLines: false,

@@ -17,7 +17,7 @@ struct HomePowerView: View, VerticalSizeClassProviding {
 
     var body: some View {
         VStack {
-            PowerFlowView(
+            SinglePowerFlowView(
                 amount: amount,
                 appSettings: appSettings,
                 showColouredLines: false,

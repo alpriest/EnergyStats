@@ -62,7 +62,7 @@ struct LeftTabbedView: View {
             sidebar: {
                 List {
                     NavigationLink {
-                        PowerFlowTabView(
+                        LatestDataTabView(
                             configManager: configManager,
                             networking: networking,
                             userManager: userManager,
@@ -115,7 +115,7 @@ struct LeftTabbedView: View {
                 }
             },
             detail: {
-                PowerFlowTabView(
+                LatestDataTabView(
                     configManager: configManager,
                     networking: networking,
                     userManager: userManager,

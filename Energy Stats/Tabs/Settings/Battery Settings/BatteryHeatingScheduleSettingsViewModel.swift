@@ -56,9 +56,9 @@ class BatteryHeatingScheduleSettingsViewModel: HasLoadState, ViewDataProviding {
         available: true,
         enabled: false,
         currentState: nil,
-        timePeriod1: .init(start: Date(), end: Date(), enabled: false),
-        timePeriod2: .init(start: Date(), end: Date(), enabled: false),
-        timePeriod3: .init(start: Date(), end: Date(), enabled: false),
+        timePeriod1: .init(index: 1, start: Date(), end: Date(), enabled: false),
+        timePeriod2: .init(index: 2, start: Date(), end: Date(), enabled: false),
+        timePeriod3: .init(index: 3, start: Date(), end: Date(), enabled: false),
         startTemperature: 1,
         endTemperature: 10,
         minStartTemperature: 1.0,
@@ -87,9 +87,9 @@ class BatteryHeatingScheduleSettingsViewModel: HasLoadState, ViewDataProviding {
             do {
                 let settings = try await networking.fetchBatteryHeatingSchedule(deviceSN: deviceSN)
 
-                let timePeriod1 = ChargeTimePeriod(startTime: settings.period1Start, endTime: settings.period1End, enabled: settings.period1Enabled)
-                let timePeriod2 = ChargeTimePeriod(startTime: settings.period2Start, endTime: settings.period2End, enabled: settings.period2Enabled)
-                let timePeriod3 = ChargeTimePeriod(startTime: settings.period3Start, endTime: settings.period3End, enabled: settings.period3Enabled)
+                let timePeriod1 = ChargeTimePeriod(index: 1, startTime: settings.period1Start, endTime: settings.period1End, enabled: settings.period1Enabled)
+                let timePeriod2 = ChargeTimePeriod(index: 2, startTime: settings.period2Start, endTime: settings.period2End, enabled: settings.period2Enabled)
+                let timePeriod3 = ChargeTimePeriod(index: 3, startTime: settings.period3Start, endTime: settings.period3End, enabled: settings.period3Enabled)
 
                 let viewData = ViewData(
                     available: true,
@@ -162,9 +162,9 @@ class BatteryHeatingScheduleSettingsViewModel: HasLoadState, ViewDataProviding {
 
     func reset() {
         viewData = viewData.copy {
-            $0.timePeriod1 = ChargeTimePeriod(start: .zero(), end: .zero(), enabled: false)
-            $0.timePeriod2 = ChargeTimePeriod(start: .zero(), end: .zero(), enabled: false)
-            $0.timePeriod3 = ChargeTimePeriod(start: .zero(), end: .zero(), enabled: false)
+            $0.timePeriod1 = ChargeTimePeriod(index: 1, start: .zero(), end: .zero(), enabled: false)
+            $0.timePeriod2 = ChargeTimePeriod(index: 2, start: .zero(), end: .zero(), enabled: false)
+            $0.timePeriod3 = ChargeTimePeriod(index: 3, start: .zero(), end: .zero(), enabled: false)
         }
     }
 

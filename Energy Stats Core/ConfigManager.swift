@@ -794,6 +794,16 @@ public class ConfigManager: ConfigManaging {
         get { config.useRollingSolarForecastTotalForToday }
         set { config.useRollingSolarForecastTotalForToday = newValue }
     }
+
+    public var showListPowerTabView: Bool {
+        get { config.showListPowerTabView }
+        set {
+            config.showListPowerTabView = newValue
+            appSettingsStore.update(appSettingsStore.currentValue.copy(
+                showListPowerTabView: config.showListPowerTabView,
+            ))
+        }
+    }
 }
 
 public extension ConfigManager {

@@ -1,5 +1,5 @@
 //
-//  LoadedPowerFlowView.swift
+//  LoadedLatestDataAsFlowView.swift
 //  Energy Stats
 //
 //  Created by Alistair Priest on 08/09/2022.
@@ -9,7 +9,7 @@ import Combine
 import Energy_Stats_Core
 import SwiftUI
 
-struct LoadedPowerFlowView: View {
+struct LoadedLatestDataAsFlowView: View {
     @State private var iconFooterHeight: Double = 0
     @State private var appSettings: AppSettings
     @State private var size: CGSize = .zero
@@ -49,7 +49,7 @@ struct LoadedPowerFlowView: View {
 
                             EnergyText(amount: viewModel.todaysGeneration?.todayGeneration ?? 0, appSettings: appSettings, type: .totalYield, decimalPlaceOverride: 1)
                                 .redactedShimmer(when: viewModel.todaysGeneration == nil)
-                            
+
                             if let todayPercentageSolarForecastAchieved = viewModel.todayPercentageSolarForecastAchieved, configManager.showTodayPercentageSolarForecastAchieved {
                                 Text(", \(todayPercentageSolarForecastAchieved, format: .number.precision(.fractionLength(0)))% of forecast")
                             }
@@ -125,7 +125,7 @@ struct LoadedPowerFlowView: View {
                     if appSettings.ct2DisplayMode == .separateIcon {
                         VStack(spacing: 0) {
                             CT2_icon()
-                            PowerFlowView(amount: viewModel.ct2, appSettings: appSettings, showColouredLines: false, type: .solarFlowCT2)
+                            SinglePowerFlowView(amount: viewModel.ct2, appSettings: appSettings, showColouredLines: false, type: .solarFlowCT2)
                             Color.clear.frame(height: size.height * 0.073)
                         }
                         .frame(width: topColumnWidth, height: size.height * aboveInverterHeightPercentage)
@@ -165,7 +165,7 @@ struct LoadedPowerFlowView: View {
                 }
 
                 if appSettings.ct2DisplayMode == .separateIcon {
-                    PowerFlowView(
+                    SinglePowerFlowView(
                         amount: viewModel.ct2,
                         appSettings: appSettings,
                         showColouredLines: false,
@@ -186,7 +186,7 @@ struct LoadedPowerFlowView: View {
             if viewModel.hasBattery || viewModel.hasBatteryError {
                 BatteryPowerView(viewModel: BatteryPowerViewModel(configManager: configManager,
                                                                   batteryStateOfCharge: viewModel.batteryStateOfCharge,
-                                                                  batteryChargekWH: viewModel.battery,
+                                                                  batteryChargekW: viewModel.battery,
                                                                   temperatures: viewModel.batteryTemperatures,
                                                                   batteryResidual: viewModel.batteryResidual,
                                                                   error: viewModel.batteryError,
@@ -216,7 +216,7 @@ struct LoadedPowerFlowView: View {
             if viewModel.hasBattery || viewModel.hasBatteryError {
                 BatteryPowerFooterView(viewModel: BatteryPowerViewModel(configManager: configManager,
                                                                         batteryStateOfCharge: viewModel.batteryStateOfCharge,
-                                                                        batteryChargekWH: viewModel.battery,
+                                                                        batteryChargekW: viewModel.battery,
                                                                         temperatures: viewModel.batteryTemperatures,
                                                                         batteryResidual: viewModel.batteryResidual,
                                                                         error: viewModel.batteryError,
@@ -302,21 +302,21 @@ struct LoadedPowerFlowView: View {
     }
 }
 
-struct PowerSummaryView_Previews: PreviewProvider {
+struct LoadedLatestDataAsFlowView_Previews: PreviewProvider {
     static var previews: some View {
         let appSettings = AppSettings.mock().copy(
-                powerFlowStrings: PowerFlowStringsSettings.none.copy(enabled: true,
-                                                                     pv1Name: "Front",
-                                                                     pv2Name: "Back",
-                                                                     pv3Name: "Left",
-                                                                     pv4Name: "Right")
+            powerFlowStrings: PowerFlowStringsSettings.none.copy(enabled: true,
+                                                                 pv1Name: "Front",
+                                                                 pv2Name: "Back",
+                                                                 pv3Name: "Left",
+                                                                 pv4Name: "Right")
         )
 
-        LoadedPowerFlowView(configManager: ConfigManager.preview(appSettings: appSettings),
-                            viewModel: LoadedPowerFlowViewModel.any(battery: .any(), appSettings: appSettings),
-                            networking: NetworkService.preview(),
-                            templateStore: TemplateStore.preview(),
-                            availableWidth: 390)
+        LoadedLatestDataAsFlowView(configManager: ConfigManager.preview(appSettings: appSettings),
+                                   viewModel: LoadedPowerFlowViewModel.any(battery: .any(), appSettings: appSettings),
+                                   networking: NetworkService.preview(),
+                                   templateStore: TemplateStore.preview(),
+                                   availableWidth: 390)
             .environment(\.locale, .init(identifier: "en"))
             .environment(BannerAlertManager())
     }
@@ -337,4 +337,3 @@ extension UIWindowScene {
         }
     }
 }
-

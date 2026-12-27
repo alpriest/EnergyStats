@@ -12,16 +12,25 @@ import SwiftUI
 class BatteryPowerViewModel {
     private var configManager: ConfigManaging
     private let actualBatteryStateOfCharge: Double
-    let batteryChargekWh: Double
+    let batteryChargekW: Double
     let temperatures: [TemperatureData]
     let residual: Int
     let error: Error?
     private let minSOC: Double
     let maxChargeCurrent: String
 
-    init(configManager: ConfigManaging, batteryStateOfCharge: Double, batteryChargekWH: Double, temperatures: BatteryTemperatures, batteryResidual: Int, error: Error?, minSOC: Double, maxChargeCurrent: Double) {
+    init(
+        configManager: ConfigManaging,
+        batteryStateOfCharge: Double,
+        batteryChargekW: Double,
+        temperatures: BatteryTemperatures,
+        batteryResidual: Int,
+        error: Error?,
+        minSOC: Double,
+        maxChargeCurrent: Double
+    ) {
         actualBatteryStateOfCharge = batteryStateOfCharge
-        batteryChargekWh = batteryChargekWH
+        self.batteryChargekW = batteryChargekW
         self.temperatures = Self.makeTemperatures(batteryTemperatureDisplayMode: configManager.batteryTemperatureDisplayMode, temperatures: temperatures)
         self.configManager = configManager
         residual = batteryResidual
@@ -47,7 +56,7 @@ class BatteryPowerViewModel {
 
     var batteryExtra: String? {
         calculator.batteryChargeStatusDescription(
-            batteryChargePowerkW: batteryChargekWh,
+            batteryChargePowerkW: batteryChargekW,
             batteryStateOfCharge: actualBatteryStateOfCharge
         )
     }
@@ -92,8 +101,8 @@ struct BatteryPowerView: View, VerticalSizeClassProviding {
     var body: some View {
         ZStack {
             VStack {
-                PowerFlowView(
-                    amount: viewModel.batteryChargekWh,
+                SinglePowerFlowView(
+                    amount: viewModel.batteryChargekW,
                     appSettings: appSettings,
                     showColouredLines: true,
                     type: .batteryFlow,
@@ -151,7 +160,7 @@ extension BatteryPowerViewModel {
         .init(
             configManager: ConfigManager.preview(config: MockConfig()),
             batteryStateOfCharge: 0.99,
-            batteryChargekWH: -0.01,
+            batteryChargekW: -0.01,
             temperatures: BatteryTemperatures(bmsTemperature: TemperatureData(value: 23.0, name: "BMS"), bmsTemperature_1: nil, bmsTemperature_2: nil),
             batteryResidual: 5940,
             error: error,

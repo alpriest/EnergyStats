@@ -80,6 +80,7 @@ public protocol StoredConfig {
     var useRollingSolarForecastTotalForToday: Bool { get set }
     var feedInPriceRates: [EnergyPriceRate] { get set }
     var gridImportPriceRates: [EnergyPriceRate] { get set }
+    var showListPowerTabView: Bool { get set }
 }
 
 public func DefaultParameterGroups() -> [ParameterGroup] {

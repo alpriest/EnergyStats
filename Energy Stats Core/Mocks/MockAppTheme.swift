@@ -65,7 +65,8 @@ public extension AppSettings {
             allowNegativeLoad: false,
             showOutputEnergyOnStats: false,
             isReadOnly: false,
-            deductInverterConsumptionFromGridAvoided: false
+            deductInverterConsumptionFromGridAvoided: false,
+            showListPowerTabView: false
         )
     }
 }

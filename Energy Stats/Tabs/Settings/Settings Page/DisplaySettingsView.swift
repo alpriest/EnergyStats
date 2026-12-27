@@ -33,6 +33,17 @@ struct DisplaySettingsView: View {
                 Toggle(isOn: $viewModel.showSunnyBackground) {
                     Text("Show sunshine background")
                 }
+
+                NavigationLink {
+                    PowerTabStyleSettingsView()
+                } label: {
+                    HStack {
+                        Text("Power tab style")
+                        Spacer()
+                        Text("Flow")
+                    }
+                    .multilineTextAlignment(.trailing)
+                }
             }
             
             HStack {

@@ -64,6 +64,7 @@ public struct AppSettings: Equatable {
     public var showOutputEnergyOnStats: Bool
     public var isReadOnly: Bool
     public var deductInverterConsumptionFromGridAvoided: Bool
+    public var showListPowerTabView: Bool
 
     public init(
         showColouredLines: Bool,
@@ -114,7 +115,8 @@ public struct AppSettings: Equatable {
         allowNegativeLoad: Bool,
         showOutputEnergyOnStats: Bool,
         isReadOnly: Bool,
-        deductInverterConsumptionFromGridAvoided: Bool
+        deductInverterConsumptionFromGridAvoided: Bool,
+        showListPowerTabView: Bool
     ) {
         self.showColouredLines = showColouredLines
         self.showBatteryTemperature = showBatteryTemperature
@@ -165,6 +167,7 @@ public struct AppSettings: Equatable {
         self.showOutputEnergyOnStats = showOutputEnergyOnStats
         self.isReadOnly = isReadOnly
         self.deductInverterConsumptionFromGridAvoided = deductInverterConsumptionFromGridAvoided
+        self.showListPowerTabView = showListPowerTabView
     }
 
     public func copy(
@@ -216,7 +219,8 @@ public struct AppSettings: Equatable {
         allowNegativeLoad: Bool? = nil,
         showOutputEnergyOnStats: Bool? = nil,
         isReadOnly: Bool? = nil,
-        deductInverterConsumptionFromGridAvoided: Bool? = nil
+        deductInverterConsumptionFromGridAvoided: Bool? = nil,
+        showListPowerTabView: Bool? = nil
     ) -> AppSettings {
         AppSettings(
             showColouredLines: showColouredLines ?? self.showColouredLines,
@@ -267,7 +271,8 @@ public struct AppSettings: Equatable {
             allowNegativeLoad: allowNegativeLoad ?? self.allowNegativeLoad,
             showOutputEnergyOnStats: showOutputEnergyOnStats ?? self.showOutputEnergyOnStats,
             isReadOnly: isReadOnly ?? self.isReadOnly,
-            deductInverterConsumptionFromGridAvoided: deductInverterConsumptionFromGridAvoided ?? self.deductInverterConsumptionFromGridAvoided
+            deductInverterConsumptionFromGridAvoided: deductInverterConsumptionFromGridAvoided ?? self.deductInverterConsumptionFromGridAvoided,
+            showListPowerTabView: showListPowerTabView ?? self.showListPowerTabView
         )
     }
 
@@ -321,7 +326,8 @@ public struct AppSettings: Equatable {
             allowNegativeLoad: config.allowNegativeLoad,
             showOutputEnergyOnStats: config.showOutputEnergyOnStats,
             isReadOnly: config.isReadOnly,
-            deductInverterConsumptionFromGridAvoided: config.deductInverterConsumptionFromGridAvoided
+            deductInverterConsumptionFromGridAvoided: config.deductInverterConsumptionFromGridAvoided,
+            showListPowerTabView: config.showListPowerTabView
         )
     }
 }

@@ -13,7 +13,7 @@ import Observation
 struct BatteryChargeScheduleSettingsViewData: Copiable {
     var timePeriod1: ChargeTimePeriod
     var timePeriod2: ChargeTimePeriod
-    var summary: String
+    var summary: AttributedString
 
     func create(copying previous: BatteryChargeScheduleSettingsViewData) -> BatteryChargeScheduleSettingsViewData {
         BatteryChargeScheduleSettingsViewData(
@@ -28,7 +28,7 @@ struct BatteryChargeScheduleSettingsViewData: Copiable {
 @Observable
 final class BatteryChargeScheduleSettingsViewModel: @preconcurrency HasLoadState, ViewDataProviding {
     typealias ViewData = BatteryChargeScheduleSettingsViewData
-    
+
     private let networking: Networking
     private let config: ConfigManaging
     private var cancellable: AnyCancellable?
@@ -36,8 +36,8 @@ final class BatteryChargeScheduleSettingsViewModel: @preconcurrency HasLoadState
     var alertContent: AlertContent?
     var isDirty = false
     var viewData = ViewData(
-        timePeriod1: .init(start: Date(), end: Date(), enabled: false),
-        timePeriod2: .init(start: Date(), end: Date(), enabled: false),
+        timePeriod1: .init(index: 1, start: Date(), end: Date(), enabled: false),
+        timePeriod2: .init(index: 2, start: Date(), end: Date(), enabled: false),
         summary: ""
     ) { didSet {
         isDirty = viewData != originalValue
@@ -63,17 +63,17 @@ final class BatteryChargeScheduleSettingsViewModel: @preconcurrency HasLoadState
                 let timePeriod2: ChargeTimePeriod
 
                 if let first = settings[safe: 0] {
-                    timePeriod1 = ChargeTimePeriod(startTime: first.startTime, endTime: first.endTime, enabled: first.enable)
+                    timePeriod1 = ChargeTimePeriod(index: 1, startTime: first.startTime, endTime: first.endTime, enabled: first.enable)
                 } else {
                     timePeriod1 = .now()
                 }
 
                 if let second = settings[safe: 1] {
-                    timePeriod2 = ChargeTimePeriod(startTime: second.startTime, endTime: second.endTime, enabled: second.enable)
+                    timePeriod2 = ChargeTimePeriod(index: 2, startTime: second.startTime, endTime: second.endTime, enabled: second.enable)
                 } else {
                     timePeriod2 = .now()
                 }
-                
+
                 let viewData = ViewData(
                     timePeriod1: timePeriod1,
                     timePeriod2: timePeriod2,
@@ -121,8 +121,8 @@ final class BatteryChargeScheduleSettingsViewModel: @preconcurrency HasLoadState
 
     func reset() {
         viewData = viewData.copy {
-            $0.timePeriod1 = ChargeTimePeriod(start: .zero(), end: .zero(), enabled: false)
-            $0.timePeriod2 = ChargeTimePeriod(start: .zero(), end: .zero(), enabled: false)
+            $0.timePeriod1 = ChargeTimePeriod(index: 1, start: .zero(), end: .zero(), enabled: false)
+            $0.timePeriod2 = ChargeTimePeriod(index: 2, start: .zero(), end: .zero(), enabled: false)
         }
     }
 
@@ -132,54 +132,15 @@ final class BatteryChargeScheduleSettingsViewModel: @preconcurrency HasLoadState
         }
     }
 
-    func generateSummary(period1: ChargeTimePeriod, period2: ChargeTimePeriod) -> String {
-        var resultParts: [String] = []
-
-        if !period1.enabled && !period2.enabled {
-            if period1.hasTimes && period2.hasTimes {
-                resultParts.append(String(format: String(key: .bothBatteryFreezePeriods), period1.description, period2.description))
-            } else if period1.hasTimes {
-                resultParts.append(String(format: String(key: .oneBatteryFreezePeriod), period1.description, "1"))
-            } else if period2.hasTimes {
-                resultParts.append(String(format: String(key: .oneBatteryFreezePeriod), period2.description, "2"))
-            } else {
-                resultParts.append(String(key: .noBatteryCharge))
-            }
-        } else if period1.enabled && period2.enabled {
-            resultParts.append(String(format: String(key: .bothBatteryChargePeriods), period1.description, period2.description))
-
-            if period1.overlaps(period2) {
-                resultParts.append(String(key: .batteryPeriodsOverlap))
-            }
-
-        } else if period1.enabled {
-            resultParts.append(String(format: String(key: .oneBatteryChargePeriod), period1.description))
-
-            if period2.hasTimes {
-                resultParts.append(String(format: String(key: .oneBatteryFreezePeriod), period2.description, "2"))
-            }
-
-            if period1.overlaps(period2) {
-                resultParts.append(String(key: .batteryPeriodsOverlap))
-            }
-        } else if period2.enabled {
-            resultParts.append(String(format: String(key: .oneBatteryChargePeriod), period2.description))
-
-            if period1.hasTimes {
-                resultParts.append(String(format: String(key: .oneBatteryFreezePeriod), period1.description, "1"))
-            }
-
-            if period1.overlaps(period2) {
-                resultParts.append(String(key: .batteryPeriodsOverlap))
-            }
-        }
+    private func generateSummary(period1: ChargeTimePeriod, period2: ChargeTimePeriod) -> AttributedString {
+        var result = AttributedString()
         
-        return resultParts.joined(separator: " ")
+        return result
     }
 }
 
 extension ChargeTimePeriod {
     static func now() -> ChargeTimePeriod {
-        .init(start: Date(), end: Date(), enabled: false)
+        .init(index: 1, start: Date(), end: Date(), enabled: false)
     }
 }

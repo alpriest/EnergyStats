@@ -492,6 +492,7 @@ public class MockConfig: StoredConfig {
     public var useRollingSolarForecastTotalForToday: Bool = true
     public var feedInPriceRates: [EnergyPriceRate] = []
     public var gridImportPriceRates: [EnergyPriceRate] = []
+    public var showListPowerTabView: Bool = false
 }
 
 public extension SolcastSite {

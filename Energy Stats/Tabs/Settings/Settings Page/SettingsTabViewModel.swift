@@ -90,6 +90,12 @@ final class SettingsTabViewModel {
             config.showSunnyBackground = showSunnyBackground
         }
     }
+    
+    var showListPowerTabView: Bool {
+        didSet {
+            config.showListPowerTabView = showListPowerTabView
+        }
+    }
 
     var showUsableBatteryOnly: Bool {
         didSet {
@@ -275,6 +281,7 @@ final class SettingsTabViewModel {
         showOutputEnergyOnStats = config.showOutputEnergyOnStats
         showBatteryMaxChargeCurrent = config.showBatteryMaxChargeCurrent
         inverterGeneration = config.inverterGeneration
+        showListPowerTabView = config.showListPowerTabView
 
         config.currentDevice.sink { [weak self] _ in
             guard let self else { return }

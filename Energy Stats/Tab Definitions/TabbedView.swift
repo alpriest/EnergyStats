@@ -43,7 +43,7 @@ struct TabbedView: View {
 
     var body: some View {
         TabView {
-            PowerFlowTabView(
+            LatestDataTabView(
                 configManager: configManager,
                 networking: networking,
                 userManager: userManager,
