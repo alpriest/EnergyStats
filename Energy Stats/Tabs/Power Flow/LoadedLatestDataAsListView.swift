@@ -12,26 +12,23 @@ import SwiftUI
 struct LoadedLatestDataAsListView: View {
     private let configManager: ConfigManaging
     private let viewModel: LoadedPowerFlowViewModel
-    private let networking: Networking
     private var appSettingsPublisher: LatestAppSettingsPublisher
     @State private var appSettings: AppSettings
     @State private var batteryPowerViewModel: BatteryPowerViewModel?
 
     init(
         configManager: ConfigManaging,
-        viewModel: LoadedPowerFlowViewModel,
-        networking: Networking
+        viewModel: LoadedPowerFlowViewModel
     ) {
         self.configManager = configManager
         self.viewModel = viewModel
-        self.networking = networking
         self.appSettingsPublisher = configManager.appSettingsPublisher
         self.appSettings = configManager.currentAppSettings
     }
 
     var body: some View {
         List {
-            ForEach(appSettings.powerTabTabularItems.filter(\.isSelected)) { selectableItem in
+            ForEach(appSettings.powerTabItems.filter(\.isSelected)) { selectableItem in
                 switch selectableItem.item {
                 case .currentSolar:
                     AdaptiveLabeledContent(content: { Text(viewModel.solar.kW(2)) }, label: { Text("Solar") })
@@ -77,7 +74,7 @@ struct LoadedLatestDataAsListView: View {
                     }
                 }
             }
-            .font(.system(size: appSettings.powerTabTabularFontSize))
+            .font(.system(size: appSettings.powerTabFontSize))
             .monospacedDigit()
             .listRowBackground(Color.clear)
         }
@@ -109,8 +106,7 @@ struct LoadedLatestDataAsListView_Previews: PreviewProvider {
         )
 
         LoadedLatestDataAsListView(configManager: ConfigManager.preview(appSettings: appSettings),
-                                   viewModel: LoadedPowerFlowViewModel.any(battery: .any(), appSettings: appSettings),
-                                   networking: NetworkService.preview())
+                                   viewModel: LoadedPowerFlowViewModel.any(battery: .any(), appSettings: appSettings))
             .environment(\.locale, .init(identifier: "de"))
             .environment(BannerAlertManager())
             .background(Color.red)

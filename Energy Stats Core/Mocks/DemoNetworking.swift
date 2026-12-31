@@ -493,8 +493,8 @@ public class MockConfig: StoredConfig {
     public var feedInPriceRates: [EnergyPriceRate] = []
     public var gridImportPriceRates: [EnergyPriceRate] = []
     public var powerTabStyle: PowerTabStyle = .flow
-    public var powerTabTabularItems: [SelectablePowerTabTabularItem] = SelectablePowerTabTabularItem.defaults
-    public var powerTabTabularFontSize: Double = 28.0
+    public var powerTabItems: [SelectablePowerTabItem] = SelectablePowerTabItem.defaults
+    public var powerTabFontSize: Double = 28.0
 }
 
 public extension SolcastSite {

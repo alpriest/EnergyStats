@@ -78,8 +78,8 @@ public class UserDefaultsConfig: StoredConfig {
         UserDefaults.shared.removeObject(forKey: "installationPurchasePrice")
         UserDefaults.shared.removeObject(forKey: "deductInverterConsumptionFromGridAvoided")
         UserDefaults.shared.removeObject(forKey: "powerTabStyle")
-        UserDefaults.shared.removeObject(forKey: "powerTabTabularItems")
-        UserDefaults.shared.removeObject(forKey: "powerTabTabularFontSize")
+        UserDefaults.shared.removeObject(forKey: "powerTabItems")
+        UserDefaults.shared.removeObject(forKey: "powerTabFontSize")
         UserDefaults.shared.synchronize()
     }
     
@@ -450,9 +450,9 @@ public class UserDefaultsConfig: StoredConfig {
     @UserDefaultsStoredCodable(key: "powerTabStyle", defaultValue: PowerTabStyle.flow)
     public var powerTabStyle: PowerTabStyle
 
-    @UserDefaultsStoredCodable(key: "powerTabTabularItems", defaultValue: SelectablePowerTabTabularItem.defaults)
-    public var powerTabTabularItems: [SelectablePowerTabTabularItem]
+    @UserDefaultsStoredCodable(key: "powerTabItems", defaultValue: SelectablePowerTabItem.defaults)
+    public var powerTabItems: [SelectablePowerTabItem]
 
-    @UserDefaultsStoredDouble(key: "powerTabTabularFontSize", defaultValue: 28.0)
-    public var powerTabTabularFontSize: Double
+    @UserDefaultsStoredDouble(key: "powerTabFontSize", defaultValue: 28.0)
+    public var powerTabFontSize: Double
 }

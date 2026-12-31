@@ -9,10 +9,10 @@ import SwiftUI
 
 public struct SubLabelledView: View {
     private let value: String
-    private let label: String
+    private let label: LocalizedStringResource
     private let alignment: HorizontalAlignment
 
-    public init(value: String, label: String, alignment: HorizontalAlignment) {
+    public init(value: String, label: LocalizedStringResource, alignment: HorizontalAlignment) {
         self.value = value
         self.label = label
         self.alignment = alignment
@@ -20,7 +20,7 @@ public struct SubLabelledView: View {
 
     public init(
         value: Double?,
-        label: String,
+        label: LocalizedStringResource,
         appSettings: AppSettings,
         alignment: HorizontalAlignment,
         decimalPlaceOverride: Int
@@ -35,7 +35,7 @@ public struct SubLabelledView: View {
             Text(value)
                 .monospacedDigit()
             Text(label)
-                .font(.system(size: 8.0))
+                .font(.system(size: 8))
         }
     }
 }

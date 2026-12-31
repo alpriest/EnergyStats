@@ -234,6 +234,7 @@
 		418773172EF971A60057C5E2 /* StatsTabViewModel+Export.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418773162EF9719D0057C5E2 /* StatsTabViewModel+Export.swift */; };
 		418805952BA04FAA00055EDA /* history.json in Resources */ = {isa = PBXBuildFile; fileRef = 418805942BA04FAA00055EDA /* history.json */; };
 		4189B0332B94888F00EC4CB5 /* VersionChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4189B0322B94888F00EC4CB5 /* VersionChecker.swift */; };
+		418A68B130E6427900505CC7 /* LoadedLatestDataAsGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418A68B030E6427900505CC7 /* LoadedLatestDataAsGridView.swift */; };
 		418C091D2B17EC0E00183603 /* TimePeriodBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418C091C2B17EC0E00183603 /* TimePeriodBarView.swift */; };
 		418C09252B18FE9A00183603 /* EditPhaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418C09242B18FE9A00183603 /* EditPhaseView.swift */; };
 		418C6E952AFAC3BF000DE35F /* SummaryTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418C6E942AFAC3BF000DE35F /* SummaryTabView.swift */; };
@@ -819,6 +820,7 @@
 		418805942BA04FAA00055EDA /* history.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = history.json; sourceTree = "<group>"; };
 		4189B0312B9486FE00EC4CB5 /* version.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = version.json; sourceTree = "<group>"; };
 		4189B0322B94888F00EC4CB5 /* VersionChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VersionChecker.swift; sourceTree = "<group>"; };
+		418A68B030E6427900505CC7 /* LoadedLatestDataAsGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadedLatestDataAsGridView.swift; sourceTree = "<group>"; };
 		418C091C2B17EC0E00183603 /* TimePeriodBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimePeriodBarView.swift; sourceTree = "<group>"; };
 		418C09202B18A98400183603 /* EditScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditScheduleViewModel.swift; sourceTree = "<group>"; };
 		418C09242B18FE9A00183603 /* EditPhaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPhaseView.swift; sourceTree = "<group>"; };
@@ -1719,6 +1721,7 @@
 				4107446428CA1D76006D5D7D /* FlowingLine.swift */,
 				4107446028C9EF6B006D5D7D /* LoadedLatestDataAsFlowView.swift */,
 				41EDB01F30E03B7C006B2275 /* LoadedLatestDataAsListView.swift */,
+				418A68B030E6427900505CC7 /* LoadedLatestDataAsGridView.swift */,
 				4134ACC22A88A19A00CB4BA8 /* Inverter View */,
 				41E4B31128DB7799003F7F47 /* Power Views */,
 				4107446B28CA57A9006D5D7D /* LatestDataTabView.swift */,
@@ -2525,6 +2528,7 @@
 				410F412B2DA5BD5D00DEE2F4 /* ESLabeledText.swift in Sources */,
 				41CF044C2A95006E00ADCCAD /* ExternalWebNavigationLink.swift in Sources */,
 				419C42182F4CC4FE00EB8F71 /* ReadOnlySettingsViewModel.swift in Sources */,
+				418A68B130E6427900505CC7 /* LoadedLatestDataAsGridView.swift in Sources */,
 				411029152A71C4F2004018BB /* NumberTextField.swift in Sources */,
 				413A592330514F9700D0CC9C /* StatsGraphValue.swift in Sources */,
 				419CCB542933BABF00882649 /* ErrorAlertView.swift in Sources */,
@@ -3083,7 +3087,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 166;
+				CURRENT_PROJECT_VERSION = 167;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 885RLNNNK2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -3106,7 +3110,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.170;
+				MARKETING_VERSION = 2.171;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -3153,7 +3157,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 166;
+				CURRENT_PROJECT_VERSION = 167;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 885RLNNNK2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -3170,7 +3174,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 2.170;
+				MARKETING_VERSION = 2.171;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;

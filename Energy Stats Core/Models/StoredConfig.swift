@@ -7,7 +7,7 @@
 
 import Foundation
 
-public enum PowerTabTabularItem: String, CaseIterable, Codable, Identifiable {
+public enum PowerTabItem: String, CaseIterable, Codable, Identifiable {
     case currentSolar
     case currentGrid
     case currentCT2
@@ -23,34 +23,34 @@ public enum PowerTabTabularItem: String, CaseIterable, Codable, Identifiable {
     public var id: String { rawValue }
 }
 
-public struct SelectablePowerTabTabularItem: Codable, Equatable, Identifiable {
-    public let item: PowerTabTabularItem
+public struct SelectablePowerTabItem: Codable, Equatable, Identifiable {
+    public let item: PowerTabItem
     public var isSelected: Bool
 
-    public var id: PowerTabTabularItem.ID { item.id }
+    public var id: PowerTabItem.ID { item.id }
 
-    public init(item: PowerTabTabularItem, isSelected: Bool = true) {
+    public init(item: PowerTabItem, isSelected: Bool = true) {
         self.item = item
         self.isSelected = isSelected
     }
 
     public init(from decoder: Decoder) throws {
-        if let legacyItem = try? decoder.singleValueContainer().decode(PowerTabTabularItem.self) {
+        if let legacyItem = try? decoder.singleValueContainer().decode(PowerTabItem.self) {
             self.init(item: legacyItem)
             return
         }
 
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
-            item: try container.decode(PowerTabTabularItem.self, forKey: .item),
+            item: try container.decode(PowerTabItem.self, forKey: .item),
             isSelected: try container.decode(Bool.self, forKey: .isSelected)
         )
     }
 }
 
-public extension SelectablePowerTabTabularItem {
-    static var defaults: [SelectablePowerTabTabularItem] {
-        PowerTabTabularItem.allCases.map { SelectablePowerTabTabularItem(item: $0) }
+public extension SelectablePowerTabItem {
+    static var defaults: [SelectablePowerTabItem] {
+        PowerTabItem.allCases.map { SelectablePowerTabItem(item: $0) }
     }
 }
 
@@ -128,8 +128,8 @@ public protocol StoredConfig {
     var feedInPriceRates: [EnergyPriceRate] { get set }
     var gridImportPriceRates: [EnergyPriceRate] { get set }
     var powerTabStyle: PowerTabStyle { get set }
-    var powerTabTabularItems: [SelectablePowerTabTabularItem] { get set }
-    var powerTabTabularFontSize: Double { get set }
+    var powerTabItems: [SelectablePowerTabItem] { get set }
+    var powerTabFontSize: Double { get set }
 }
 
 public func DefaultParameterGroups() -> [ParameterGroup] {

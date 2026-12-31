@@ -84,6 +84,6 @@ class MockConfig: StoredConfig {
     var installationPurchasePrice: Double = 0.0
     var deductInverterConsumptionFromGridAvoided: Bool = true
     var useRollingSolarForecastTotalForToday: Bool = true
-    var powerTabTabularItems: [SelectablePowerTabTabularItem] = SelectablePowerTabTabularItem.defaults
-    var powerTabTabularFontSize: Double = 28.0
+    var powerTabConfiguredItems: [SelectablePowerTabItem] = SelectablePowerTabItem.defaults
+    var powerTabConfiguredFontSize: Double = 28.0
 }

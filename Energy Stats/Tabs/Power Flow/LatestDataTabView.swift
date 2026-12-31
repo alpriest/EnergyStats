@@ -36,19 +36,26 @@ struct LatestDataTabView: View {
             VStack {
                 switch viewModel.state {
                 case let .loaded(summary):
-                    if appSettings.powerTabStyle == .tabular {
-                        LoadedLatestDataAsListView(
-                            configManager: viewModel.configManager,
-                            viewModel: summary,
-                            networking: networking
-                        )
-                    } else {
+                    switch appSettings.powerTabStyle {
+                    case .flow:
                         LoadedLatestDataAsFlowView(
                             configManager: viewModel.configManager,
                             viewModel: summary,
                             networking: networking,
                             templateStore: templateStore,
                             availableWidth: geometry.size.width
+                        )
+
+                    case .list:
+                        LoadedLatestDataAsListView(
+                            configManager: viewModel.configManager,
+                            viewModel: summary
+                        )
+
+                    case .grid:
+                        LoadedLatestDataAsGridView(
+                            configManager: viewModel.configManager,
+                            viewModel: summary
                         )
                     }
 

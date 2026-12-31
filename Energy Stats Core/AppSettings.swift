@@ -10,7 +10,8 @@ import Foundation
 
 public enum PowerTabStyle: Int, Codable {
     case flow = 0
-    case tabular = 1
+    case list = 1
+    case grid = 2
 }
 
 public enum SelfSufficiencyEstimateMode: Int, RawRepresentable {
@@ -70,8 +71,8 @@ public struct AppSettings: Equatable {
     public var isReadOnly: Bool
     public var deductInverterConsumptionFromGridAvoided: Bool
     public var powerTabStyle: PowerTabStyle
-    public var powerTabTabularItems: [SelectablePowerTabTabularItem]
-    public var powerTabTabularFontSize: Double
+    public var powerTabItems: [SelectablePowerTabItem]
+    public var powerTabFontSize: Double
 
     public init(
         showColouredLines: Bool,
@@ -124,8 +125,8 @@ public struct AppSettings: Equatable {
         isReadOnly: Bool,
         deductInverterConsumptionFromGridAvoided: Bool,
         powerTabStyle: PowerTabStyle = .flow,
-        powerTabTabularItems: [SelectablePowerTabTabularItem] = SelectablePowerTabTabularItem.defaults,
-        powerTabTabularFontSize: Double = 28.0
+        powerTabItems: [SelectablePowerTabItem] = SelectablePowerTabItem.defaults,
+        powerTabFontSize: Double = 28.0
     ) {
         self.showColouredLines = showColouredLines
         self.showBatteryTemperature = showBatteryTemperature
@@ -177,8 +178,8 @@ public struct AppSettings: Equatable {
         self.isReadOnly = isReadOnly
         self.deductInverterConsumptionFromGridAvoided = deductInverterConsumptionFromGridAvoided
         self.powerTabStyle = powerTabStyle
-        self.powerTabTabularItems = powerTabTabularItems
-        self.powerTabTabularFontSize = powerTabTabularFontSize
+        self.powerTabItems = powerTabItems
+        self.powerTabFontSize = powerTabFontSize
     }
 
     public func copy(
@@ -232,8 +233,8 @@ public struct AppSettings: Equatable {
         isReadOnly: Bool? = nil,
         deductInverterConsumptionFromGridAvoided: Bool? = nil,
         powerTabStyle: PowerTabStyle? = nil,
-        powerTabTabularItems: [SelectablePowerTabTabularItem]? = nil,
-        powerTabTabularFontSize: Double? = nil
+        powerTabItems: [SelectablePowerTabItem]? = nil,
+        powerTabFontSize: Double? = nil
     ) -> AppSettings {
         AppSettings(
             showColouredLines: showColouredLines ?? self.showColouredLines,
@@ -286,8 +287,8 @@ public struct AppSettings: Equatable {
             isReadOnly: isReadOnly ?? self.isReadOnly,
             deductInverterConsumptionFromGridAvoided: deductInverterConsumptionFromGridAvoided ?? self.deductInverterConsumptionFromGridAvoided,
             powerTabStyle: powerTabStyle ?? self.powerTabStyle,
-            powerTabTabularItems: powerTabTabularItems ?? self.powerTabTabularItems,
-            powerTabTabularFontSize: powerTabTabularFontSize ?? self.powerTabTabularFontSize
+            powerTabItems: powerTabItems ?? self.powerTabItems,
+            powerTabFontSize: powerTabFontSize ?? self.powerTabFontSize
         )
     }
 
@@ -343,8 +344,8 @@ public struct AppSettings: Equatable {
             isReadOnly: config.isReadOnly,
             deductInverterConsumptionFromGridAvoided: config.deductInverterConsumptionFromGridAvoided,
             powerTabStyle: config.powerTabStyle,
-            powerTabTabularItems: config.powerTabTabularItems,
-            powerTabTabularFontSize: config.powerTabTabularFontSize
+            powerTabItems: config.powerTabItems,
+            powerTabFontSize: config.powerTabFontSize
         )
     }
 }

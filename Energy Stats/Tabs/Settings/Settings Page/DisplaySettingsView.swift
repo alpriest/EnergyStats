@@ -14,6 +14,7 @@ struct DisplaySettingsView: View {
     let solarService: SolarForecastProviding
     let networking: Networking
     @State private var alert: AlertContent?
+    @State private var powerTabStyle: PowerTabStyle?
     
     var body: some View {
         Section {
@@ -40,9 +41,12 @@ struct DisplaySettingsView: View {
                     HStack {
                         Text("Power tab style")
                         Spacer()
-                        Text("Flow")
+                        Text((powerTabStyle ?? configManager.powerTabStyle).title)
                     }
                     .multilineTextAlignment(.trailing)
+                }
+                .onReceive(configManager.appSettingsPublisher) { settings in
+                    powerTabStyle = settings.powerTabStyle
                 }
             }
             

@@ -805,22 +805,22 @@ public class ConfigManager: ConfigManaging {
         }
     }
 
-    public var powerTabTabularItems: [SelectablePowerTabTabularItem] {
-        get { config.powerTabTabularItems }
+    public var powerTabItems: [SelectablePowerTabItem] {
+        get { config.powerTabItems }
         set {
-            config.powerTabTabularItems = newValue
+            config.powerTabItems = newValue
             appSettingsStore.update(appSettingsStore.currentValue.copy(
-                powerTabTabularItems: config.powerTabTabularItems,
+                powerTabItems: config.powerTabItems,
             ))
         }
     }
 
-    public var powerTabTabularFontSize: Double {
-        get { config.powerTabTabularFontSize }
+    public var powerTabFontSize: Double {
+        get { config.powerTabFontSize }
         set {
-            config.powerTabTabularFontSize = newValue
+            config.powerTabFontSize = newValue
             appSettingsStore.update(appSettingsStore.currentValue.copy(
-                powerTabTabularFontSize: config.powerTabTabularFontSize,
+                powerTabFontSize: config.powerTabFontSize,
             ))
         }
     }
@@ -837,7 +837,7 @@ public extension ConfigManager {
 
     internal class PreviewConfigManager: ConfigManager {
         convenience init(config: StoredConfig, networking: Networking, appSettings: AppSettings = .mock()) {
-            var appSettingsStore = AppSettingsStore()
+            let appSettingsStore = AppSettingsStore()
             appSettingsStore.update(appSettings)
 
             self.init(

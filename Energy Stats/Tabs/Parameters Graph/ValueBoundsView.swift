@@ -23,7 +23,7 @@ struct ValueBoundsView: View {
         if let value {
             SubLabelledView(
                 value: value.roundedToString(decimalPlaces: decimalPlaces),
-                label: type.rawValue.uppercased(),
+                label: LocalizedStringResource(stringLiteral: type.rawValue.uppercased()),
                 alignment: .trailing
             )
         }

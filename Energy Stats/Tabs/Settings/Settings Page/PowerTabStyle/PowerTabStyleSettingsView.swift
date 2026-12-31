@@ -8,7 +8,20 @@
 import Energy_Stats_Core
 import SwiftUI
 
-extension PowerTabTabularItem {
+extension PowerTabStyle {
+    var title: LocalizedStringResource {
+        switch self {
+        case .flow:
+            "Flow"
+        case .list:
+            "List"
+        case .grid:
+            "Grid"
+        }
+    }
+}
+
+extension PowerTabItem {
     var title: LocalizedStringResource {
         switch self {
         case .currentSolar:
@@ -49,8 +62,9 @@ struct PowerTabStyleSettingsView: View {
     var body: some View {
         VStack {
             Picker(selection: $powerTabStyle) {
-                Text("Flow").tag(PowerTabStyle.flow)
-                Text("Tabular").tag(PowerTabStyle.tabular)
+                Text(PowerTabStyle.flow.title).tag(PowerTabStyle.flow)
+                Text(PowerTabStyle.list.title).tag(PowerTabStyle.list)
+                Text(PowerTabStyle.grid.title).tag(PowerTabStyle.grid)
             } label: {
                 Text("Style")
             }
@@ -64,18 +78,24 @@ struct PowerTabStyleSettingsView: View {
                 let title = switch powerTabStyle {
                 case .flow:
                     "Latest values are shown in a flow diagram"
-                case .tabular:
-                    "Latest values are shown in a configurable table."
+                case .list:
+                    "Latest values are shown in a configurable list."
+                case .grid:
+                    "Latest values are shown in a configurable grid."
                 }
 
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                if powerTabStyle == .tabular {
-                    TabularItemSelectionView(config: config)
-                    TabularItemFontSizeView(config: config)
-                } else {
+                switch powerTabStyle {
+                case .flow:
                     Spacer()
+                case .list:
+                    ItemSelectionView(config: config)
+                    ItemFontSizeView(config: config)
+                case .grid:
+                    ItemSelectionView(config: config)
+                    ItemFontSizeView(config: config)
                 }
             }
         }
@@ -83,13 +103,13 @@ struct PowerTabStyleSettingsView: View {
     }
 }
 
-struct TabularItemSelectionView: View {
+struct ItemSelectionView: View {
     let config: ConfigManaging
-    @State private var orderedItems: [SelectablePowerTabTabularItem]
+    @State private var orderedItems: [SelectablePowerTabItem]
 
     init(config: ConfigManaging) {
         self.config = config
-        _orderedItems = State(initialValue: config.powerTabTabularItems)
+        _orderedItems = State(initialValue: config.powerTabItems)
     }
 
     var body: some View {
@@ -114,7 +134,7 @@ struct TabularItemSelectionView: View {
             }
             .onMove { source, destination in
                 orderedItems.move(fromOffsets: source, toOffset: destination)
-                config.powerTabTabularItems = orderedItems
+                config.powerTabItems = orderedItems
             }
         }
         .scrollIndicators(.visible)
@@ -122,20 +142,20 @@ struct TabularItemSelectionView: View {
         .environment(\.editMode, .constant(.active))
     }
 
-    private func toggleSelection(of item: SelectablePowerTabTabularItem) {
+    private func toggleSelection(of item: SelectablePowerTabItem) {
         guard let index = orderedItems.firstIndex(where: { $0.id == item.id }) else { return }
         orderedItems[index].isSelected.toggle()
-        config.powerTabTabularItems = orderedItems
+        config.powerTabItems = orderedItems
     }
 }
 
-struct TabularItemFontSizeView: View {
+struct ItemFontSizeView: View {
     let config: ConfigManaging
     @State private var fontSize: Double
 
     init(config: ConfigManaging) {
         self.config = config
-        _fontSize = State(initialValue: config.powerTabTabularFontSize)
+        _fontSize = State(initialValue: config.powerTabFontSize)
     }
 
     var body: some View {
@@ -171,7 +191,7 @@ struct TabularItemFontSizeView: View {
 
     private func setFontSize(_ value: Double) {
         fontSize = value
-        config.powerTabTabularFontSize = value
+        config.powerTabFontSize = value
     }
 }
 

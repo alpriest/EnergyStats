@@ -92,8 +92,8 @@ public protocol ConfigManaging: AnyObject, FinancialConfigManager, SolcastConfig
     var deductInverterConsumptionFromGridAvoided: Bool { get set }
     var useRollingSolarForecastTotalForToday: Bool { get set }
     var powerTabStyle: PowerTabStyle { get set }
-    var powerTabTabularItems: [SelectablePowerTabTabularItem] { get set }
-    var powerTabTabularFontSize: Double { get set }
+    var powerTabItems: [SelectablePowerTabItem] { get set }
+    var powerTabFontSize: Double { get set }
 }
 
 public enum DeviceCapability {
