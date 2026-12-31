@@ -48,8 +48,9 @@ struct InverterView: View {
 
                 if appSettings.showInverterTemperature, let temperatures = viewModel.temperatures {
                     HStack {
-                        TemperatureView(value: temperatures.ambient, name: "internal", accessibilityName: "accessibility.inverter", showName: true)
-                        TemperatureView(value: temperatures.inverter, name: "external", accessibilityName: "accessibility.inverter", showName: true)
+                        let accessibilityName = String(localized: "accessibility.inverter")
+                        TemperatureView(value: temperatures.ambient, name: "internal", accessibilityName: accessibilityName, showName: true)
+                        TemperatureView(value: temperatures.inverter, name: "external", accessibilityName: accessibilityName, showName: true)
                     }
                     .background(Color.background)
                 }
